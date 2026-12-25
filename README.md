@@ -1,17 +1,16 @@
+### Open For Work On [Upwork](https://www.upwork.com/freelancers/~01560515c0c2cc3df1)
+
 ![Fuchsia](https://github.com/ful1e5/fuchsia-cursor/assets/24286590/68223b08-7020-4cb6-8d97-090bacef62d6)
 
 First open source port of [FuchsiaOS](https://fuchsia.dev/)'s cursors for **Linux** and **Windows**.
 
-[![build](https://github.com/ful1e5/fuchsia-cursor/actions/workflows/build.yml/badge.svg)](https://github.com/ful1e5/fuchsia-cursor/actions)
+> Fork of [ful1e5/fuchsia-cursor](https://github.com/ful1e5/fuchsia-cursor) (originally created by [Abdulkaiz Khatri](https://github.com/ful1e5)) with additional color variants (Dark, ThaiTea, Blueberry), Windows animation fixes, and automated releases.
+
+[![build](https://github.com/Jaival/fuchsia-cursor/actions/workflows/build.yml/badge.svg)](https://github.com/Jaival/fuchsia-cursor/actions/workflows/build.yml)
 
 ## Notes
 
 -   All cursor's SVG files are found in [svg](./svg) directory or you can also find them on [Figma](https://www.figma.com/design/jPmS71GFhBN4NUTZx4VHbg/Fuchsia-Cursor?node-id=0-1&t=QIgHaHw4N75yeUkU-1).
-
-<!-- If you're interested, you can learn more about "sponsor-spotlight" on
- https://dev.to/ful1e5/lets-give-recognition-to-those-supporting-our-work-on-github-sponsors-b00 -->
-
-![shoutout-sponsors](https://sponsor-spotlight.vercel.app/sponsor?login=ful1e5)
 
 -   **2024-06-24**: [f3ca511](https://github.com/ful1e5/fuchsia-cursor/commit/f3ca5116adc9c428e56e248758d11d8d8cfaf682) Partitioned cursor build configuration into multiple files according to platform:
     `build.toml` -> `configs/win_lg.build.toml`, `configs/win_rg.build.toml`, `configs/win_xl.build.toml`, `configs/x.build.toml`.
@@ -94,7 +93,7 @@ First open source port of [FuchsiaOS](https://fuchsia.dev/)'s cursors for **Linu
 ### Easiest Way
 
 You can download latest `stable` & `development` releases from
-[Release Page](https://github.com/ful1e5/fuchsia-cursor/releases).
+[Release Page](https://github.com/Jaival/fuchsia-cursor/releases).
 
 ## Installing Fuchsia Cursor
 
@@ -151,7 +150,7 @@ Run the `uninstall.bat` script packed with the `.zip` archive
 ### Quick start
 
 1. Install [build prerequisites](#prerequisites) on your system
-2. `git clone https://github.com/ful1e5/fuchsia-cursor`
+2. `git clone https://github.com/Jaival/fuchsia-cursor`
 3. `cd fuchsia-cursor`
 4. `bun install`
 5. `bun run generate`
@@ -307,7 +306,7 @@ For a blueprint for creating XCursors, you may also want to refer to [Cursor-dem
 
 ## Bugs
 
-Bugs should be reported [here](https://github.com/ful1e5/fuchsia-cursor/issues) on the Github issues page.
+Bugs should be reported [here](https://github.com/Jaival/fuchsia-cursor/issues) on the Github issues page.
 
 ## Getting Help
 
