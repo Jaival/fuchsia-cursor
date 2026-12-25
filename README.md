@@ -74,6 +74,21 @@ First open source port of [FuchsiaOS](https://fuchsia.dev/)'s cursors for **Linu
 -   Outline Color - `#FFFFFF` (White)
 -   Base Color - `#F8B572` (PopOS Orange)
 
+### Fuchsia Dark
+
+-   Outline Color - `#FDFDFB` (Off-White)
+-   Base Color - `#1F1F1F` (Charcoal)
+
+### Fuchsia ThaiTea
+
+-   Outline Color - `#240000` (Deep Espresso)
+-   Base Color - `#E4A0A1` (Warm Rose)
+
+### Fuchsia Blueberry
+
+-   Outline Color - `#03003A` (Midnight Blue)
+-   Base Color - `#A6A5F9` (Periwinkle)
+
 ## How to get it
 
 ### Easiest Way

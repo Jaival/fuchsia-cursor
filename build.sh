@@ -52,6 +52,9 @@ names["Fuchsia"]=$(with_version "Fuchsia")
 names["Fuchsia-Red"]=$(with_version "Fuchsia Red")
 names["Fuchsia-Pop"]=$(with_version "Fuchsia Pop!")
 names["Fuchsia-Amber"]=$(with_version "Fuchsia Yellowish")
+names["Fuchsia-Dark"]=$(with_version "Fuchsia Dark")
+names["Fuchsia-ThaiTea"]=$(with_version "Fuchsia ThaiTea")
+names["Fuchsia-Blueberry"]=$(with_version "Fuchsia Blueberry")
 
 # Cleanup old builds
 rm -rf themes bin
