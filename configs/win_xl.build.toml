@@ -14,7 +14,7 @@ platforms = 'windows'
 win_sizes = [32, 48, 64, 96, 128]
 x_hotspot = 128
 y_hotspot = 128
-win_delay = 1
+win_delay = 0.5
 
 
 [cursors.all-scroll]
