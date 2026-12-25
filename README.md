@@ -292,7 +292,7 @@ For a blueprint for creating XCursors, you may also want to refer to [Cursor-dem
 
 ## Bugs
 
-Bugs should be reported [here](https://github.com/ful1e5/Fuchsia/issues) on the Github issues page.
+Bugs should be reported [here](https://github.com/ful1e5/fuchsia-cursor/issues) on the Github issues page.
 
 ## Getting Help
 
