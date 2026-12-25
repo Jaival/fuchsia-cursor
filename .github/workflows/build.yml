@@ -16,7 +16,7 @@ on:
 
 jobs:
   build:
-    runs-on: "ubuntu-latest"
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -24,12 +24,10 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@v4
         with:
-          node-version: 16
+          node-version: 20
 
       - name: Installing Node Dependencies
-        run: |
-          rm -rf node_modules yarn.lock
-          yarn install --frozen-lockfile
+        run: yarn install --frozen-lockfile
         continue-on-error: false
 
       - name: Print cbmp version
@@ -42,7 +40,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.11
+          python-version: "3.12"
 
       - name: Installing PyPi Dependencies
         run: python -m pip install --upgrade pip clickgen
