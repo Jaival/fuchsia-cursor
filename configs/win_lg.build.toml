@@ -14,7 +14,7 @@ platforms = 'windows'
 win_sizes = ["26:32", "39:48", "52:64", "77:96", "103:128"]
 x_hotspot = 128
 y_hotspot = 128
-win_delay = 1
+win_delay = 0.5
 
 
 [cursors.all-scroll]
@@ -63,7 +63,7 @@ win_name = 'Pointer'
 png = 'left_ptr_watch-*.png'
 x_hotspot = 32
 y_hotspot = 32
-win_sizes = "78:96"
+win_sizes = ["77:96"]
 win_name = 'Work'
 
 [cursors.pencil]
@@ -95,7 +95,7 @@ win_name = 'Vert'
 
 [cursors.wait]
 png = 'wait-*.png'
-win_sizes = "78:96"
+win_sizes = ["77:96"]
 win_name = 'Busy'
 
 [cursors.xterm]
