@@ -131,15 +131,15 @@ Run the `uninstall.bat` script packed with the `.zip` archive
 
 -   Python version 3.7 or higher
 -   [clickgen](https://github.com/ful1e5/clickgen)>=2.2.5 (`pip install clickgen`)
--   [yarn](https://github.com/yarnpkg/yarn)
+-   [bun](https://bun.sh)
 
 ### Quick start
 
 1. Install [build prerequisites](#prerequisites) on your system
 2. `git clone https://github.com/ful1e5/fuchsia-cursor`
 3. `cd fuchsia-cursor`
-4. `yarn install`
-5. `yarn generate`
+4. `bun install`
+5. `bun run generate`
 6. See [Installing Fuchsia Cursor](#installing-fuchsia-cursor).
 
 ### Getting Started
@@ -169,13 +169,13 @@ The process of creating custom cursor themes involves two main steps:
 3. `-wc` (optional): Watch Background color, which replaces the `#FF0000` color in the SVG.
 
 ```bash
-npx cbmp [...] -bc "<hex>" -oc "<hex>" -wc "<hex>"
+bunx cbmp [...] -bc "<hex>" -oc "<hex>" -wc "<hex>"
 ```
 
 Alternatively, you can provide a JSON configuration file to render SVG files, which contains a sequence of `cbmp` commands:
 
 ```bash
-npx cbmp render.json
+bunx cbmp render.json
 ```
 
 #### Customize Sizes
@@ -213,7 +213,7 @@ ctgen configs/x.build.toml -s 16 18 24 32 -d "bitmaps/Fuchsia" -n "Fuchsia" -c "
 Lets generate Fuchsia Cursor with green and black colors:
 
 ```bash
-npx cbmp -d "svg" -o "bitmaps/Fuchsia-Hacker" -bc "#00FE00" -oc "#000000"
+bunx cbmp -d "svg" -o "bitmaps/Fuchsia-Hacker" -bc "#00FE00" -oc "#000000"
 ```
 
 After rendering custom color you have to build cursor through `ctgen`:
@@ -240,7 +240,7 @@ Afterwards, Generated theme can be found in the `themes` directory.
 ###### Fuchsia Gruvbox
 
 ```bash
-npx cbmp -d "svg" -o "bitmaps/Fuchsia-Gruvbox" -bc "#282828" -oc "#EBDBB2"
+bunx cbmp -d "svg" -o "bitmaps/Fuchsia-Gruvbox" -bc "#282828" -oc "#EBDBB2"
 
 ctgen configs/x.build.toml -d "bitmaps/Fuchsia-Gruvbox" -n "Fuchsia-Gruvbox" -c "Groovy FuchsiaOS XCursors."
 ctgen configs/win_rg.build.toml -d "bitmaps/Fuchsia-Gruvbox" -n "Fuchsia-Gruvbox" -c "Groovy FuchsiaOS Windows Regular Cursors."
@@ -251,7 +251,7 @@ ctgen configs/win_xl.build.toml -d "bitmaps/Fuchsia-Gruvbox" -n "Fuchsia-Gruvbox
 ###### Fuchsia Solarized Dark
 
 ```bash
-npx cbmp -d "svg" -o "bitmaps/Fuchsia-Solarized-Dark" -bc "#002b36" -oc "#839496"
+bunx cbmp -d "svg" -o "bitmaps/Fuchsia-Solarized-Dark" -bc "#002b36" -oc "#839496"
 
 ctgen configs/x.build.toml -d "bitmaps/Fuchsia-Solarized-Dark" -n "Fuchsia-Solarized-Dark" -c "Solarized Dark FuchsiaOS XCursors."
 ctgen configs/win_rg.build.toml -d "bitmaps/Fuchsia-Solarized-Dark" -n "Fuchsia-Solarized-Dark" -c "Solarized Dark FuchsiaOS Windows Regular Cursors."
@@ -262,7 +262,7 @@ ctgen configs/win_xl.build.toml -d "bitmaps/Fuchsia-Solarized-Dark" -n "Fuchsia-
 ###### Fuchsia Solarized Light
 
 ```bash
-npx cbmp -d "svg" -o "bitmaps/Fuchsia-Solarized-Light" -bc "#839496" -oc "#002b36"
+bunx cbmp -d "svg" -o "bitmaps/Fuchsia-Solarized-Light" -bc "#839496" -oc "#002b36"
 
 ctgen configs/x.build.toml -d "bitmaps/Fuchsia-Solarized-Light" -n "Fuchsia-Solarized-Light" -c "Solarized Light FuchsiaOS XCursors."
 ctgen configs/win_rg.build.toml -d "bitmaps/Fuchsia-Solarized-Light" -n "Fuchsia-Solarized-Light" -c "Solarized Light FuchsiaOS Windows Regular Cursors."
@@ -273,7 +273,7 @@ ctgen configs/win_xl.build.toml -d "bitmaps/Fuchsia-Solarized-Light" -n "Fuchsia
 ###### Fuchsia Dracula
 
 ```bash
-npx cbmp -d "svg" -o "bitmaas/Fuchsia-Dracula" -bc "#282a36" -oc "#f8f8f2"
+bunx cbmp -d "svg" -o "bitmaas/Fuchsia-Dracula" -bc "#282a36" -oc "#f8f8f2"
 
 ctgen configs/x.build.toml -d "bitmaps/Fuchsia-Dracula" -n "Fuchsia-Dracula" -c "Dracula FuchsiaOS XCursors."
 ctgen configs/win_rg.build.toml -d "bitmaps/Fuchsia-Dracula" -n "Fuchsia-Dracula" -c "Dracula FuchsiaOS Windows Regular Cursors."
