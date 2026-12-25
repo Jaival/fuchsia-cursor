@@ -102,7 +102,7 @@ You can download latest `stable` & `development` releases from
 **Installation:**
 
 ```bash
-tar -xvf Fuchsia.tar.gz                   # extract `Fuchsia.tar.gz`
+tar -xvf Fuchsia.tar.xz                   # extract `Fuchsia.tar.xz`
 mv Fuchsia ~/.icons/                      # Install to local users
 sudo mv Fuchsia /usr/share/icons/         # Install to all users
 ```
