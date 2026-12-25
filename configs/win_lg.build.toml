@@ -63,7 +63,7 @@ win_name = 'Pointer'
 png = 'left_ptr_watch-*.png'
 x_hotspot = 32
 y_hotspot = 32
-win_sizes = "78:96"
+win_sizes = ["77:96"]
 win_name = 'Work'
 
 [cursors.pencil]
@@ -95,7 +95,7 @@ win_name = 'Vert'
 
 [cursors.wait]
 png = 'wait-*.png'
-win_sizes = "78:96"
+win_sizes = ["77:96"]
 win_name = 'Busy'
 
 [cursors.xterm]

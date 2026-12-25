@@ -1,6 +1,8 @@
 #!/bin/bash
 # A script for preparing binaries of Fuchsia Cursors, created by Abdulkaiz Khatri.
 
+set -euo pipefail
+
 version="v2.0.1"
 
 error() (
@@ -16,12 +18,28 @@ get_config_file() {
     cfg_file="build.right.toml"
   fi
 
-  echo $cfg_file
+  echo "$cfg_file"
 }
 
 with_version() {
   local comment="${1}"
   echo "$comment ($version)"
+}
+
+verify_x11() {
+  local name="${1}"
+  if [[ ! -f "themes/${name}/index.theme" ]] || [[ ! -d "themes/${name}/cursors" ]] || [[ -z "$(ls -A "themes/${name}/cursors")" ]]; then
+    echo "Error: X11 cursor build failed for '${name}'." >&2
+    exit 1
+  fi
+}
+
+verify_win() {
+  local name="${1}"
+  if [[ ! -f "themes/${name}-Windows/install.inf" ]]; then
+    echo "Error: Windows cursor build failed for '${name}'." >&2
+    exit 1
+  fi
 }
 
 if ! type -p ctgen >/dev/null; then
@@ -41,46 +59,51 @@ rm -rf themes bin
 # Building Fuchsia XCursor binaries
 for key in "${!names[@]}"; do
   comment="${names[$key]}"
-  cfg=$(get_config_file key)
+  cfg=$(get_config_file "$key")
 
-  ctgen "configs/x.$cfg" -p x11 -d "bitmaps/$key" -n "$key" -c "$comment XCursors" &
-  PID=$!
-  wait $PID
+  ctgen "configs/x.$cfg" -p x11 -d "bitmaps/$key" -n "$key" -c "$comment XCursors"
+  verify_x11 "$key"
 done
 
 # Building Fuchsia Windows binaries
 for key in "${!names[@]}"; do
   comment="${names[$key]}"
-  cfg=$(get_config_file key)
+  cfg=$(get_config_file "$key")
 
+  pids=()
   ctgen "configs/win_rg.$cfg" -d "bitmaps/$key" -n "$key-Regular" -c "$comment Regular Windows Cursors" &
+  pids+=($!)
   ctgen "configs/win_lg.$cfg" -d "bitmaps/$key" -n "$key-Large" -c "$comment Large Windows Cursors" &
+  pids+=($!)
   ctgen "configs/win_xl.$cfg" -d "bitmaps/$key" -n "$key-Extra-Large" -c "$comment Extra Large Windows Cursors" &
-  PID=$!
-  wait $PID
+  pids+=($!)
+
+  rc=0
+  for pid in "${pids[@]}"; do
+    wait "$pid" || rc=$?
+  done
+  (( rc == 0 )) || exit "$rc"
+
+  verify_win "$key-Regular"
+  verify_win "$key-Large"
+  verify_win "$key-Extra-Large"
 done
 
 # Compressing Binaries
 mkdir -p bin
-cd themes || exit
+cd themes
 
 for key in "${!names[@]}"; do
-  tar -cJvf "../bin/${key}.tar.xz" "${key}" &
-  PID=$!
-  wait $PID
+  tar -cJvf "../bin/${key}.tar.xz" "${key}"
 done
 
 # Compressing fuchsia-all.tar.xz
 cp ../LICENSE .
-tar -cJvf "../bin/fuchsia-all.tar.xz" --exclude="*-Windows" . &
-PID=$!
-wait $PID
+tar -cJvf "../bin/fuchsia-all.tar.xz" --exclude="*-Windows" .
 
 # Compressing Fuchsia-*-Windows
 for key in "${!names[@]}"; do
-  zip -rv "../bin/${key}-Windows.zip" "${key}-Regular-Windows" "${key}-Large-Windows" "${key}-Extra-Large-Windows" &
-  PID=$!
-  wait $PID
+  zip -rv "../bin/${key}-Windows.zip" "${key}-Regular-Windows" "${key}-Large-Windows" "${key}-Extra-Large-Windows"
 done
 
 cd ..
