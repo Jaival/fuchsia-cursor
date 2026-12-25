@@ -30,5 +30,29 @@
       { "match": "#00FF00", "replace": "#FFA400" },
       { "match": "#0000FF", "replace": "#FFFFFF" }
     ]
+  },
+  "Fuchsia-Dark": {
+    "dir": "svg",
+    "out": "bitmaps/Fuchsia-Dark",
+    "colors": [
+      { "match": "#00FF00", "replace": "#1F1F1F" },
+      { "match": "#0000FF", "replace": "#FDFDFB" }
+    ]
+  },
+  "Fuchsia-ThaiTea": {
+    "dir": "svg",
+    "out": "bitmaps/Fuchsia-ThaiTea",
+    "colors": [
+      { "match": "#00FF00", "replace": "#E4A0A1" },
+      { "match": "#0000FF", "replace": "#240000" }
+    ]
+  },
+  "Fuchsia-Blueberry": {
+    "dir": "svg",
+    "out": "bitmaps/Fuchsia-Blueberry",
+    "colors": [
+      { "match": "#00FF00", "replace": "#A6A5F9" },
+      { "match": "#0000FF", "replace": "#03003A" }
+    ]
   }
 }
