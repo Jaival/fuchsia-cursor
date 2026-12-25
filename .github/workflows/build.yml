@@ -33,6 +33,8 @@ jobs:
         uses: oven-sh/setup-bun@v2
 
       - name: Installing Dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
         run: bun install --frozen-lockfile
 
       - name: Print cbmp version
